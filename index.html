@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Cost Optimization Dashboard</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons for UI elements -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom scrollbar for Kanban lists if they get too long */
+        .kanban-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .kanban-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        .kanban-scroll::-webkit-scrollbar-thumb {
+            background: #c1c1c1; 
+            border-radius: 4px;
+        }
+        .kanban-scroll::-webkit-scrollbar-thumb:hover {
+            background: #a8a8a8; 
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased pb-12">
+
+    <!-- Top Alert Banner -->
+    <div class="bg-amber-100 border-b border-amber-200 px-4 py-3 sm:px-6 flex items-center justify-center space-x-3 text-amber-800 sticky top-0 z-50">
+        <i data-lucide="triangle-alert" class="w-5 h-5 text-amber-600"></i>
+        <p class="text-sm font-medium">
+            <strong>Risk/Watch Item:</strong> Vendors may auto-renew contracts before internal review. Ensure timely audits.
+        </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900 flex items-center gap-3">
+                    <i data-lucide="layout-dashboard" class="w-8 h-8 text-blue-600"></i>
+                    SaaS Management Command Center
+                </h1>
+                <p class="text-sm text-gray-500 mt-1">Monthly Review: February 2026 | Objective: Reduce waste, control growth, maximize ROI</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex space-x-3">
+                <span class="inline-flex items-center rounded-md bg-green-50 px-2.5 py-1.5 text-sm font-medium text-green-700 ring-1 ring-inset ring-green-600/20 shadow-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 mr-1.5"></i> Optimization Active
+                </span>
+            </div>
+        </div>
+
+        <!-- 1. Executive Summary: KPI Grid -->
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- KPI 1 -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200 relative group">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-blue-50 rounded-md p-3">
+                            <i data-lucide="circle-dollar-sign" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Tracked SaaS Cost</dt>
+                                <dd class="flex items-baseline">
+                                    <div class="text-2xl font-bold text-gray-900">$89,203</div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex space-x-4 text-xs">
+                        <div class="flex items-center text-red-600 font-medium">
+                            <i data-lucide="trending-up" class="w-3.5 h-3.5 mr-1"></i> +1.49% MoM
+                        </div>
+                        <div class="flex items-center text-red-600 font-medium">
+                            <i data-lucide="trending-up" class="w-3.5 h-3.5 mr-1"></i> +31% YoY
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 2 -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-green-50 rounded-md p-3">
+                            <i data-lucide="piggy-bank" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Cost Reduced</dt>
+                                <dd class="flex items-baseline">
+                                    <div class="text-2xl font-bold text-green-600">-$3,576.91</div>
+                                    <span class="ml-1 text-xs text-gray-500">/ yr</span>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-gray-500 flex items-center">
+                        <i data-lucide="info" class="w-3.5 h-3.5 text-gray-400 mr-1"></i> Annualized savings from recent cuts
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 3 -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-purple-50 rounded-md p-3">
+                            <i data-lucide="layers" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Active SaaS Tools</dt>
+                                <dd class="flex items-baseline">
+                                    <div class="text-2xl font-bold text-gray-900">57</div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-xs text-green-600 font-medium">
+                        <i data-lucide="arrow-down-right" class="w-3.5 h-3.5 mr-1"></i> Down from 61 tools last month
+                    </div>
+                </div>
+            </div>
+
+            <!-- KPI 4 -->
+            <div class="bg-white overflow-hidden shadow-sm rounded-xl border border-gray-200">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 bg-indigo-50 rounded-md p-3">
+                            <i data-lucide="lightbulb" class="w-6 h-6 text-indigo-600"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Finance Spend Target</dt>
+                                <dd class="flex items-baseline">
+                                    <div class="text-2xl font-bold text-indigo-600">$106,335</div>
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="mt-4 text-xs text-amber-600 flex items-center font-medium">
+                        <i data-lucide="alert-circle" class="w-3.5 h-3.5 mr-1"></i> Discrepancy needs resolution
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 & 3: Top Costs & Reconciliation Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Left: Top Costs Chart -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col">
+                <div class="flex justify-between items-center mb-2">
+                    <h2 class="text-lg font-semibold text-gray-900 flex items-center">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5 mr-2 text-blue-500"></i> Top 5 Monthly Costs
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-500 mb-4">Hover over bars for IT rationale and context.</p>
+                
+                <div class="relative flex-grow min-h-[300px]">
+                    <canvas id="topCostsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right: Finance vs IT Reconciliation -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col">
+                <h2 class="text-lg font-semibold text-gray-900 mb-2 flex items-center">
+                    <i data-lucide="scale" class="w-5 h-5 mr-2 text-purple-500"></i> IT vs Finance Reconciliation
+                </h2>
+                <p class="text-sm text-gray-500 mb-6">Aligning tracked tools vs total booked software expense.</p>
+                
+                <div class="flex flex-col sm:flex-row items-center gap-6 flex-grow">
+                    <div class="w-full sm:w-1/2 relative h-48">
+                        <canvas id="reconChart"></canvas>
+                    </div>
+                    
+                    <div class="w-full sm:w-1/2 space-y-4">
+                        <div class="bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            <p class="text-xs text-gray-500 uppercase font-semibold">Finance Reported</p>
+                            <p class="text-xl font-bold text-gray-900">$106,335.01</p>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg border border-blue-100">
+                            <p class="text-xs text-blue-700 uppercase font-semibold">IT Tracked</p>
+                            <p class="text-xl font-bold text-blue-900">$89,203.00</p>
+                        </div>
+                        <div class="bg-amber-50 p-3 rounded-lg border border-amber-100">
+                            <p class="text-xs text-amber-700 uppercase font-semibold">Difference</p>
+                            <p class="text-xl font-bold text-amber-900">$17,132.01</p>
+                            <p class="text-[10px] text-amber-700 mt-1 leading-tight">Likely employee claims or unknown sub charges. Needs clarification.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Cost Reduction & Forecasting -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Left: Savings Breakdown -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 flex flex-col">
+                <h2 class="text-lg font-semibold text-gray-900 mb-2 flex items-center">
+                    <i data-lucide="trending-down" class="w-5 h-5 mr-2 text-green-500"></i> Annualized Savings Breakdown
+                </h2>
+                <p class="text-sm text-gray-500 mb-4">Total impact of recent cancellations & transitions: $3,576.91/yr</p>
+                
+                <div class="relative flex-grow min-h-[250px]">
+                    <canvas id="savingsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Right: Vertice Forecasting Tool -->
+            <div class="bg-gradient-to-br from-indigo-900 to-blue-900 rounded-xl shadow-sm border border-indigo-800 p-6 text-white relative overflow-hidden flex flex-col">
+                <!-- Decorative background icon -->
+                <i data-lucide="calculator" class="absolute -right-6 -bottom-6 w-48 h-48 text-white opacity-5"></i>
+                
+                <h2 class="text-lg font-semibold mb-2 flex items-center">
+                    <i data-lucide="sparkles" class="w-5 h-5 mr-2 text-indigo-300"></i> Vertice Savings Forecaster
+                </h2>
+                <p class="text-sm text-indigo-200 mb-6">Explore potential SaaS cost savings (10–20%) against our estimated annual IT tracked spend (~$1.07M).</p>
+                
+                <div class="bg-white/10 p-5 rounded-lg border border-white/20 backdrop-blur-sm mb-6 flex-grow">
+                    <div class="flex justify-between items-end mb-2">
+                        <label for="savingsSlider" class="text-sm font-medium text-indigo-100">Target Savings Percentage</label>
+                        <span id="sliderValue" class="text-2xl font-bold text-white">15%</span>
+                    </div>
+                    <input type="range" min="5" max="25" value="15" step="1" id="savingsSlider" class="w-full h-2 bg-indigo-950 rounded-lg appearance-none cursor-pointer accent-indigo-400">
+                    <div class="flex justify-between text-xs text-indigo-300 mt-2">
+                        <span>Conservative (5%)</span>
+                        <span>Aggressive (25%)</span>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-sm text-indigo-200 mb-1">Projected Annual Savings Opportunity</p>
+                    <p id="forecastResult" class="text-4xl font-extrabold text-green-400">$160,565</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Governance & Action Tracker (Kanban) -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-6 flex items-center">
+                <i data-lucide="kanban" class="w-5 h-5 mr-2 text-gray-600"></i> SaaS Governance & Action Tracker
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Column 1: Completed Actions -->
+                <div class="bg-gray-50 rounded-lg p-4 border border-gray-100 flex flex-col max-h-[400px]">
+                    <h3 class="font-medium text-gray-800 mb-3 flex items-center justify-between">
+                        <span>Completed</span>
+                        <span class="bg-green-100 text-green-700 text-xs py-0.5 px-2 rounded-full">4</span>
+                    </h3>
+                    <div class="space-y-3 overflow-y-auto kanban-scroll pr-1 flex-grow">
+                        
+                        <div class="bg-white p-3 rounded shadow-sm border border-gray-200">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-semibold text-blue-600">License Reduction</span>
+                                <span class="text-xs font-medium text-gray-500">$2,002.80/yr</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Review and clean up ChatGPT licenses (move to Gemini)</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded shadow-sm border border-gray-200">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-semibold text-blue-600">Optimization</span>
+                                <span class="text-xs font-medium text-gray-500">$1,020.00/yr</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Clean-up of service generic email accounts</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded shadow-sm border border-gray-200">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-semibold text-red-600">Cancellation</span>
+                                <span class="text-xs font-medium text-gray-500">$468.00/yr</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Cancelled Kahoot account</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded shadow-sm border border-gray-200">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-semibold text-red-600">Cancellation</span>
+                                <span class="text-xs font-medium text-gray-500">$86.11/yr</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Cancelled Unlocator account</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Ongoing Actions -->
+                <div class="bg-blue-50/50 rounded-lg p-4 border border-blue-100 flex flex-col max-h-[400px]">
+                    <h3 class="font-medium text-gray-800 mb-3 flex items-center justify-between">
+                        <span>Ongoing / Active</span>
+                        <span class="bg-blue-100 text-blue-700 text-xs py-0.5 px-2 rounded-full">2</span>
+                    </h3>
+                    <div class="space-y-3 overflow-y-auto kanban-scroll pr-1 flex-grow">
+                        
+                        <div class="bg-white p-3 rounded shadow-sm border border-blue-200 border-l-4 border-l-blue-500">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-semibold text-purple-600">Consolidation</span>
+                                <span class="text-xs font-medium text-gray-500">TBC</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Coordinate with Wego & WegoPro to combine/cancel subs</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded shadow-sm border border-blue-200 border-l-4 border-l-blue-500">
+                            <div class="flex justify-between items-start mb-1">
+                                <span class="text-xs font-semibold text-amber-600">Process / Security</span>
+                                <span class="text-xs font-medium text-gray-500">Active</span>
+                            </div>
+                            <p class="text-sm text-gray-800">Strengthen cost governance & control over new tools/integrations</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <!-- Column 3: Upcoming Deadlines -->
+                <div class="bg-amber-50/50 rounded-lg p-4 border border-amber-100 flex flex-col max-h-[400px]">
+                    <h3 class="font-medium text-gray-800 mb-3 flex items-center justify-between">
+                        <span>Upcoming Deadlines</span>
+                        <span class="bg-amber-100 text-amber-700 text-xs py-0.5 px-2 rounded-full">2</span>
+                    </h3>
+                    <div class="space-y-3 overflow-y-auto kanban-scroll pr-1 flex-grow">
+                        
+                        <div class="bg-white p-3 rounded shadow-sm border border-amber-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">
+                                    <i data-lucide="clock" class="w-3 h-3 mr-1"></i> Feb 27, 2026
+                                </span>
+                                <span class="text-xs font-semibold text-gray-500">IT</span>
+                            </div>
+                            <p class="text-sm font-medium text-gray-800">Vertice Evaluation</p>
+                            <p class="text-xs text-gray-500 mt-1">Complete evaluation for potential savings on software subscriptions cost.</p>
+                        </div>
+
+                        <div class="bg-white p-3 rounded shadow-sm border border-amber-200">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="inline-flex items-center rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/10">
+                                    <i data-lucide="clock" class="w-3 h-3 mr-1"></i> Feb 27, 2026
+                                </span>
+                                <span class="text-xs font-semibold text-gray-500">IT</span>
+                            </div>
+                            <p class="text-sm font-medium text-gray-800">Redundant Subs Wrap-up</p>
+                            <p class="text-xs text-gray-500 mt-1">Finalize coordination with teams to consolidate & cancel redundant tools.</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Helpers
+        const formatCurrency = (value) => {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                maximumFractionDigits: 0
+            }).format(value);
+        };
+        const formatCurrencyWithDecimals = (value) => {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(value);
+        };
+
+        // --- CHART 1: Top 5 Costs (Bar Chart) ---
+        const saasData = [
+            { service: "Cursor", cost: 10019, users: "Engineers", action: "Cost is higher this month because billing cycle was adjusted from the 15th to the 1st to avoid reporting confusion, resulting in a one-time overlap." },
+            { service: "Google Asia Pacific", cost: 6970, users: "All Staff", action: "Backed up and removed unused generic accounts to reduce costs." },
+            { service: "Oracle (NetSuite)", cost: 6511, users: "Finance", action: "No action needed, as NetSuite charges per user." },
+            { service: "Meiro", cost: 6336, users: "Data and Marketing", action: "Fixed cost. Will discuss with Duncan to negotiate at renewal or explore alternative options." },
+            { service: "Zoom", cost: 4857, users: "All Staff", action: "Cost is in line with the expected expenses for Zoom Rooms and user licenses." }
+        ];
+
+        const ctx1 = document.getElementById('topCostsChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'bar',
+            data: {
+                labels: saasData.map(d => d.service),
+                datasets: [{
+                    label: 'Monthly Cost (USD)',
+                    data: saasData.map(d => d.cost),
+                    backgroundColor: ['rgba(59, 130, 246, 0.8)', 'rgba(99, 102, 241, 0.8)', 'rgba(139, 92, 246, 0.8)', 'rgba(168, 85, 247, 0.8)', 'rgba(217, 70, 239, 0.8)'],
+                    borderColor: ['rgb(37, 99, 235)', 'rgb(79, 70, 229)', 'rgb(124, 58, 237)', 'rgb(147, 51, 234)', 'rgb(192, 38, 211)'],
+                    borderWidth: 1,
+                    borderRadius: 4,
+                    barThickness: 24
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(17, 24, 39, 0.95)',
+                        titleFont: { size: 14, family: 'Inter' },
+                        bodyFont: { size: 13, family: 'Inter' },
+                        padding: 12,
+                        cornerRadius: 8,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) { return 'Cost: ' + formatCurrency(context.raw); },
+                            afterLabel: function(context) {
+                                const dataObj = saasData[context.dataIndex];
+                                const words = dataObj.action.split(' ');
+                                let lines = [' ', 'Target: ' + dataObj.users, ' ', 'Context:'];
+                                let currentLine = '';
+                                for(let i = 0; i < words.length; i++) {
+                                    currentLine += words[i] + ' ';
+                                    if(currentLine.length > 40) {
+                                        lines.push(currentLine.trim());
+                                        currentLine = '';
+                                    }
+                                }
+                                if(currentLine.length > 0) lines.push(currentLine.trim());
+                                return lines;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(243, 244, 246, 1)', drawBorder: false },
+                        ticks: { font: { family: 'Inter' }, callback: function(value) { return '$' + value.toLocaleString(); } }
+                    },
+                    y: {
+                        grid: { display: false, drawBorder: false },
+                        ticks: { font: { family: 'Inter', weight: '500' }, color: '#374151' }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 2: IT vs Finance Reconciliation (Doughnut Chart) ---
+        const reconCtx = document.getElementById('reconChart').getContext('2d');
+        new Chart(reconCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['IT Tracked Spend', 'Unreconciled Difference'],
+                datasets: [{
+                    data: [89203, 17132.01],
+                    backgroundColor: ['rgba(37, 99, 235, 0.8)', 'rgba(245, 158, 11, 0.8)'],
+                    borderColor: ['rgb(255, 255, 255)', 'rgb(255, 255, 255)'],
+                    borderWidth: 2,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) { return ' ' + formatCurrencyWithDecimals(context.raw); }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- CHART 3: Savings Breakdown (Bar Chart) ---
+        const savingsData = [
+            { item: "ChatGPT to Gemini", val: 2002.80, color: 'rgba(16, 185, 129, 0.8)' },
+            { item: "Generic Emails", val: 1020.00, color: 'rgba(52, 211, 153, 0.8)' },
+            { item: "Kahoot Cancel", val: 468.00, color: 'rgba(110, 231, 183, 0.8)' },
+            { item: "Unlocator Cancel", val: 86.11, color: 'rgba(167, 243, 208, 0.8)' }
+        ];
+        
+        const savingsCtx = document.getElementById('savingsChart').getContext('2d');
+        new Chart(savingsCtx, {
+            type: 'bar',
+            data: {
+                labels: savingsData.map(d => d.item),
+                datasets: [{
+                    label: 'Annual Savings ($)',
+                    data: savingsData.map(d => d.val),
+                    backgroundColor: savingsData.map(d => d.color),
+                    borderRadius: 4,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) { return formatCurrencyWithDecimals(context.raw); }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(243, 244, 246, 1)' },
+                        ticks: { callback: function(value) { return '$' + value; } }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // --- INTERACTIVE FORECASTER LOGIC ---
+        const slider = document.getElementById('savingsSlider');
+        const sliderValueDisplay = document.getElementById('sliderValue');
+        const forecastResultDisplay = document.getElementById('forecastResult');
+        
+        // Approx Annual IT Spend based on the $89k monthly figure
+        const monthlyITSpend = 89203;
+        const annualITSpend = monthlyITSpend * 12;
+
+        function updateForecast() {
+            const percentage = slider.value;
+            sliderValueDisplay.innerText = percentage + '%';
+            
+            const potentialSavings = annualITSpend * (percentage / 100);
+            forecastResultDisplay.innerText = formatCurrency(potentialSavings);
+        }
+
+        // Listeners
+        slider.addEventListener('input', updateForecast);
+        
+        // Initial setup
+        updateForecast();
+
+    </script>
+</body>
+</html>
